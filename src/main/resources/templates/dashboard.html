@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mikkei Education</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- Anime.js for 3D & Advanced Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+<nav class="navbar glass-panel" style="border-radius: 0; border-top: none; border-left: none; border-right: none;">
+    <a th:href="@{/}" class="nav-brand">Mikkei Education</a>
+    <div class="nav-links">
+        <span id="welcomeText" style="color: var(--text-primary); font-weight: 600;">Welcome</span>
+        <button onclick="logout()" class="btn btn-outline" style="padding: 0.5rem 1rem">Sign Out</button>
+    </div>
+</nav>
+
+<div class="dashboard-container" id="dashboardContainer">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel" id="sidebarMenu">
+        <!-- Dynamically populated -->
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content glass-panel" id="mainContent">
+        <h2 id="pageTitle" style="margin-bottom: 1.5rem; font-size: 1.8rem;">Dashboard Overview</h2>
+        <div id="contentArea">
+            <p style="color: var(--text-secondary); text-align: center; margin-top: 4rem;">
+                Select an option from the sidebar
+            </p>
+        </div>
+    </main>
+</div>
+
+<!-- Modal -->
+<div id="modalOverlay" class="hidden" style="position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index: 1000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+    <div id="modalContent" class="glass-panel" style="padding: 2rem; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; border-radius: 20px;"></div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic & Lab Support</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="role-auth">
+    <nav class="navbar glass-panel">
+        <div class="nav-brand">Mikkei Education</div>
+        <div class="nav-links">
+            <a th:href="@{/login}" class="btn btn-outline">Sign In</a>
+            <a th:href="@{/register}" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <main class="hero fade-in">
+        <h1 class="hero-title">Elevate Your<br>Academic Journey</h1>
+        <p class="hero-subtitle">
+            Seamlessly book mentoring sessions, manage lab equipment, and track your academic progress all in one
+            unified, intelligent platform.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+            <a th:href="@{/register}" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Join
+                Now</a>
+            <a href="#features" class="btn btn-outline" style="font-size: 1.1rem; padding: 1rem 2rem;">Learn More</a>
+        </div>
+    </main>
+
+    <div id="canvas-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;">
+        <canvas id="bg-canvas"></canvas>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        if (localStorage.getItem('userId')) {
+            window.location.href = '/dashboard';
+        }
+
+        // Particle System
+        function initBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            class Particle {
+                constructor() { this.init(); }
+                init() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedX = Math.random() * 0.4 - 0.2;
+                    this.speedY = Math.random() * 0.4 - 0.2;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX; this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+            for (let i = 0; i < 60; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+                particles.forEach((p, i) => {
+                    p.update(); p.draw();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dist = Math.sqrt((p.x - particles[j].x)**2 + (p.y - particles[j].y)**2);
+                        if (dist < 200) {
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        initBackground();
+
+        // Hero Animations
+        anime.timeline({
+            easing: 'easeOutExpo',
+            duration: 1200
+        })
+        .add({
+            targets: '.navbar',
+            translateY: [-100, 0],
+            opacity: [0, 1]
+        })
+        .add({
+            targets: '.hero-title',
+            translateY: [50, 0],
+            opacity: [0, 1],
+            delay: -800
+        })
+        .add({
+            targets: '.hero-subtitle',
+            translateY: [30, 0],
+            opacity: [0, 1],
+            delay: -1000
+        })
+        .add({
+            targets: '.hero .btn',
+            scale: [0.5, 1],
+            opacity: [0, 1],
+            delay: anime.stagger(200),
+            delay: -1000
+        });
+    </script>
+</body>
+
+</html>
